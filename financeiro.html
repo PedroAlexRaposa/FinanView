@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Financeiro • FinanView</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+</head>
+<body class="bg">
+  <header class="navbar">
+    <div class="brand">💼 FinanView</div>
+    <nav class="nav-links">
+      <a class="nav-link" href="FinanView.html">Início</a>
+      <a class="nav-link current" href="financeiro.html" aria-current="page">Financeiro</a>
+      <a class="nav-link" href="InvestimentoCDI.html">Investimento CDI</a>
+    </nav>
+    <button id="darkModeBtn" title="Alternar Dark/Light Mode">🌓</button>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Financeiro</h1>
+
+    <section class="grid two">
+      <div class="panel">
+        <h2>💰 Meus Ganhos</h2>
+        <div class="row">
+          <label for="ganho-trabalho">Trabalho</label>
+          <input type="number" id="ganho-trabalho" placeholder="0,00" />
+        </div>
+        <div class="row">
+          <label for="ganho-presente">Presente</label>
+          <input type="number" id="ganho-presente" placeholder="0,00" />
+        </div>
+        <div class="row">
+          <label for="ganho-outros">Outros</label>
+          <input type="number" id="ganho-outros" placeholder="0,00" />
+        </div>
+        <div class="subtotal">
+          Total de Ganhos: <strong id="total-ganhos">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>💸 Meus Gastos</h2>
+        <div class="row">
+          <label for="gasto-mercado">Mercado</label>
+          <input type="number" id="gasto-mercado" placeholder="0,00" />
+        </div>
+        <div class="row">
+          <label for="gasto-lazer">Lazer</label>
+          <input type="number" id="gasto-lazer" placeholder="0,00" />
+        </div>
+        <div class="row">
+          <label for="gasto-saude">Saúde</label>
+          <input type="number" id="gasto-saude" placeholder="0,00" />
+        </div>
+        <div class="row">
+          <label for="gasto-contas">Contas</label>
+          <input type="number" id="gasto-contas" placeholder="0,00" />
+        </div>
+        <div class="row">
+          <label for="gasto-mensalidade">Mensalidade</label>
+          <input type="number" id="gasto-mensalidade" placeholder="0,00" />
+        </div>
+        <div class="row">
+          <label for="gasto-outros">Outros</label>
+          <input type="number" id="gasto-outros" placeholder="0,00" />
+        </div>
+        <div class="subtotal">
+          Total de Gastos: <strong id="total-gastos">R$ 0,00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="balance">
+      <h2>Saldo Final: <span id="total" class="badge neutral">R$ 0,00</span></h2>
+      <p id="hintSaldo" class="muted">Dica: mantenha saldo positivo e reinvista a diferença.</p>
+    </section>
+
+    <section class="actions">
+      <button class="btn limpar" onclick="limpar()">Limpar</button>
+      <button class="btn pdf" onclick="exportarPDF()">Exportar PDF</button>
+      <label class="btn file">
+        Importar PDF
+        <input type="file" id="importarPdfInput" accept=".pdf" onchange="importarPDF(event)" />
+      </label>
+      <button class="btn print" onclick="window.print()">Imprimir</button>
+      <button class="btn link" onclick="reiniciarTour()">Rever tutorial</button>
+    </section>
+
+    <section class="panel">
+      <h2>Distribuição dos Gastos</h2>
+      <canvas id="graficoGastos" aria-label="Gráfico de distribuição dos gastos" role="img"></canvas>
+    </section>
+  </main>
+
+  <div id="overlay" hidden></div>
+  <div id="tooltip" class="tooltip" hidden>
+    <p id="textoTour"></p>
+    <div class="tour-botoes">
+      <button class="btn danger" onclick="pularTour()">Pular Tutorial</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> FinanView • Feito por Pedro Alexsandro Raposa</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setCurrentYear();
+      attachAutoCalc();
+      carregarDados();
+      iniciarTour();
+      initChart();
+      initDarkMode();
+    });
+  </script>
+</body>
+</html>

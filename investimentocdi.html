@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Investimento CDI • FinanView</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+</head>
+<body class="bg">
+  <header class="navbar">
+    <div class="brand">💼 FinanView</div>
+    <nav class="nav-links">
+      <a class="nav-link" href="FinanView.html">Início</a>
+      <a class="nav-link" href="financeiro.html">Financeiro</a>
+      <a class="nav-link current" href="InvestimentoCDI.html" aria-current="page">Investimento CDI</a>
+    </nav>
+    <button id="darkModeBtn" title="Alternar Dark/Light Mode">🌓</button>
+  </header>
+
+  <main class="container">
+    <section class="home" style="text-align:center; margin-top:50px;">
+      <div style="font-size:60px; display:inline-block; animation: girar 3s linear infinite;">⏳</div>
+      <h2>Em criação</h2>
+      <p>Este módulo está em desenvolvimento e ficará disponível em breve.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> FinanView • Feito por Pedro Alexsandro Raposa</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setCurrentYear();
+      initDarkMode();
+    });
+  </script>
+
+  <style>
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

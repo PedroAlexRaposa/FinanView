@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FinanView</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+</head>
+<body class="bg">
+  <header class="navbar">
+    <div class="brand">💼 FinanView</div>
+    <nav class="nav-links">
+      <a class="nav-link current" href="FinanView.html" aria-current="page">Início</a>
+      <a class="nav-link" href="financeiro.html">Financeiro</a>
+      <a class="nav-link" href="InvestimentoCDI.html">Investimento CDI</a>
+    </nav>
+    <button id="darkModeBtn" title="Alternar Dark/Light Mode">🌓</button>
+  </header>
+
+  <main class="container home">
+    <section class="hero">
+      <h1>Organize seu dinheiro com simplicidade</h1>
+      <p>Crie sua planilha de gastos, acompanhe seu saldo e visualize a distribuição dos custos. O módulo de CDI chega em breve.</p>
+    </section>
+
+    <section class="cards">
+      <a class="card action" href="financeiro.html" aria-label="Ir para Financeiro">
+        <div class="card-emoji">💵</div>
+        <h2>Financeiro</h2>
+        <p>Some ganhos, registre despesas e acompanhe o saldo com gráfico.</p>
+      </a>
+
+      <a class="card action" href="InvestimentoCDI.html" aria-label="Investimento CDI">
+        <div class="card-emoji">📈</div>
+        <h2>Investimento CDI</h2>
+        <p>Em breve: compare rendimentos, bancos e metas.</p>
+        <span class="badge">Em criação</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> FinanView • Feito por Pedro Alexsandro Raposa</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setCurrentYear();
+      initDarkMode();
+    });
+  </script>
+</body>
+</html>
